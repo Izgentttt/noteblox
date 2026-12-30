@@ -151,14 +151,13 @@ dialog.z[open]{animation:none}#cn{font-size:36px;line-height:1.05;font-weight:80
 #glk{display:grid;gap:10px}
 #f :is(#thumb,select,#nc,#dossier,#date){color:#fff}#f :is(#nc,#dossier)::placeholder{color:#d8d8de}
 #style{padding:0;width:52px;height:52px;display:grid;place-items:center}
+#so{grid-column:1/-1}dialog{overflow-x:hidden}
 </style><style id="dyn"></style></head><body>
 <header><div class="top"><div><img src="icon.png" alt="" width="64" height="64" style="display:block;border-radius:15px;margin-bottom:12px"><h1>Mes jeux Roblox</h1><p id="sum">Mon carnet de jeux</p></div><button id="style" aria-label="Paramètres" disabled><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M10.300 2.500h3.400l.6 2.700 1.900.8 2.400-1.500 2.400 2.400-1.500 2.400.8 1.900 2.700.6v3.400l-2.700.6-.8 1.900 1.500 2.400-2.400 2.400-2.400-1.500-1.900.8-.6 2.700h-3.400l-.6-2.700-1.900-.8-2.400 1.500L3 20.100l1.500-2.400-.8-1.900-2.200-.6v-3.400l2.200-.6.8-1.900L3 6.900l2.400-2.400 2.400 1.500 1.900-.8z" transform="translate(.6 -1) scale(.95)"/></svg></button></div>
 </header>
 <main>
 <div class="tools" id="tools" hidden><div class="tabs"><button id="t0" aria-pressed="true">Tous mes jeux</button><button id="t1" aria-pressed="false">Mes favoris</button></div>
 <input id="q" type="search" placeholder="Chercher un jeu" aria-label="Chercher un jeu">
-<select id="fd" aria-label="Filtrer par dossier" hidden></select>
-<select id="fs" aria-label="Filtrer par statut"></select>
 <select id="so" aria-label="Trier"><option value="date">Plus récents</option><option value="note">Mieux notés</option><option value="nom">De A à Z</option></select>
 </div>
 <ul id="list"></ul>
@@ -175,14 +174,10 @@ dialog.z[open]{animation:none}#cn{font-size:36px;line-height:1.05;font-weight:80
 <input id="nom" maxlength="100" list="sug" autocomplete="off" placeholder="Nom du jeu" aria-label="Nom du jeu"><datalist id="sug"></datalist>
 <label id="thumb"><span id="tt">Ajouter une image</span><img id="ti" alt="" hidden><input id="img" type="file" accept="image/*" aria-label="Image du jeu"></label>
 <div class="links"><a id="find" target="_blank" rel="noopener" href="https://www.roblox.com/discover">Trouver l'image sur Roblox</a><button type="button" id="rmi" hidden>Retirer l'image</button></div>
-<div id="glob" class="sec" data-s="globale"></div><p id="moy"></p>
+<div id="glob" class="sec" data-s="globale"></div>
 <div id="secs"></div>
-<div class="sec" style="border-top:1px solid var(--rule);padding-top:12px"><h2 style="margin-top:0">Notes et collections</h2><div id="glk"></div></div>
 <div id="hidden" hidden><b>Catégories masquées</b><div class="opt" id="hids"></div></div>
 <div id="new"><label for="nc">Créer une catégorie</label><div><input id="nc" maxlength="80" autocomplete="off" placeholder="Nom de la catégorie"><button type="button" id="addc">Ajouter</button></div><div id="chips"></div></div>
-<div class="two"><label>Genre<select id="genre"></select></label><label>Statut<select id="statut"></select></label></div>
-<label class="date">Dossier<input id="dossier" maxlength="60" list="dl" autocomplete="off" placeholder="Exemple : Horreur entre amis"></label><datalist id="dl"></datalist>
-<label class="date">Joué le<input id="date" type="date"></label>
 <button type="button" id="favf" aria-pressed="false"></button>
 <button id="save2">Enregistrer</button>
 <button type="button" id="del">Supprimer ce jeu</button>
@@ -258,10 +253,8 @@ dialog.z[open]{animation:none}#cn{font-size:36px;line-height:1.05;font-weight:80
 <script src="local.js"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const ST=["J'y joue",'Terminé','Arrêté','À essayer'],GE=['Autre','Aventure','Combat','Course','Horreur','Obby','Roleplay','Simulateur','Survie','Tycoon'];
 const CO=['#8f2436','#5a35a0','#14615c','#a1501b','#2d4aa3','#7a2a70'];
 const opt=a=>a.map(x=>`<option>${esc(x)}</option>`).join('');
-$('genre').innerHTML=opt(GE);$('statut').innerHTML=opt(ST);$('fs').innerHTML='<option value="">Tous les statuts</option>'+opt(ST);
 $('sug').innerHTML=['Adopt Me!','Arsenal','Blade Ball','Blox Fruits','Brookhaven','Doors','Grow a Garden','Jailbreak','Murder Mystery 2','Pet Simulator 99','Royale High','Tower of Hell'].map(x=>`<option value="${esc(x)}">`).join('');
 const FO=['Outfit','Fredoka','Orbitron','Pixelify Sans','Permanent Marker','Comic Neue'];
 const TH={'Arc-en-ciel':['#ff7088','#ffb14d','#f4ee5a','#62f090','#52dcff','#a994ff','#ff82e2'],'Feu':['#ff2d2d','#ff7a00','#ffc400','#ff4d00'],'Océan':['#00c2ff','#0077ff','#00e5c3','#7ad7ff'],'Bonbon':['#ff8ad8','#ffb3e6','#b78cff','#8fd3ff'],'Forêt':['#3ddc84','#a8e05f','#12b886','#d8f28a']};
@@ -325,21 +318,18 @@ const KEYS=Object.values(CR).flat().map(sl);
 const rate=(k,t)=>`<div class="cr" role="group" aria-label="${esc(t)}"><div><span>${esc(t)}</span><output id="o-${k}"></output></div><div class="rate" data-k="${k}">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" data-n="${n}" aria-label="${n} sur 10">${star()}</button>`).join('')}</div><input id="c-${k}" data-c="${k}" maxlength="1000" autocomplete="off" placeholder="Ajouter une note…" aria-label="Note : ${esc(t)}"></div>`;
 const sbtn=k=>`<button type="button" class="sb" data-sb="${k}">Régler</button>`;
 $('glob').innerHTML='<div class="hd"><span class="tt">Ma note</span></div>'+rate('globale','Note globale');
+$('c-globale').remove();
 const FX=[['stuff',"Ce que j'ai dans le jeu",'Niveau, objets, argent, skins…'],['maj','Ce que je veux pour la mise à jour','Nouvelles zones, objets, corrections…'],['aime',"Ce que j'aime",'Les points forts'],['moins',"Ce que j'aime moins",'Les points faibles'],['avis','Mes notes de fin','Écris ce que tu veux…']];
-const NAMES={jeu:'Page du jeu',globale:'Ma note',...Object.fromEntries(Object.keys(CR).map(g=>['g-'+sl(g),g])),...Object.fromEntries(FX.map(x=>[x[0],x[1]]))};
-$('secs').innerHTML=Object.entries(CR).map(([g,c],i)=>{const k='g-'+sl(g);return `<div class="sec" data-s="${k}"><details><summary><span class="tt">${g}</span><span data-g="${i}"></span>${sbtn(k)}</summary><div class="free cat"><textarea id="c-${k}" data-c="${k}" maxlength="10000" placeholder="Écris ce que tu veux…" aria-label="Mes notes : ${g}"></textarea></div>${c.map(t=>rate(sl(t),t)).join('')}</details></div>`}).join('')
-+FX.map(([k,t,h])=>`<div class="sec free" data-s="${k}"><div class="hd"><span class="tt">${t}</span>${sbtn(k)}</div><textarea id="${k}" maxlength="20000" placeholder="${h}" aria-label="${esc(t)}"></textarea></div>`).join('');
+const NAMES={jeu:'Page du jeu',globale:'Ma note'},OLD={globale:'Ma note',...Object.fromEntries(Object.values(CR).flat().map(t=>[sl(t),t])),...Object.fromEntries(Object.keys(CR).map(g=>['g-'+sl(g),g])),...Object.fromEntries(FX.map(x=>[x[0],x[1]]))};
 let sty={},ord=[],hid=[];
-let assets=null,file=null,url='',imgId='',favf=false,tab=0,max=40,seen=new Set(),notes={},cn={},perso=[],dirty=false;
+let assets=null,file=null,url='',imgId='',favf=false,tab=0,max=40,seen=new Set(),notes={},perso=[],dirty=false;
 drawLook();
-let col=null,games=[],ready=false,cur=null,touched=false,gone=null,tt,busy=false;
+let col=null,games=[],ready=false,cur=null,gone=null,tt,busy=false;
 const today=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
-const fdate=s=>{const[a,b,c]=String(s||'').split('-').map(Number);return c?new Date(a,b-1,c).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):''};
 const msg=(h,p)=>{$('msg').hidden=!h;if(h){$('msg').children[0].textContent=h;$('msg').children[1].textContent=p}};
 const grow=t=>{if(!t.offsetParent)return;t.style.height='auto';t.style.height=t.scrollHeight+'px'};
 const growAll=()=>document.querySelectorAll('.free textarea').forEach(grow);
-const IDEAS=['Mes objectifs','Mes astuces','Codes à essayer','Mes amis dans ce jeu','Bugs trouvés'];
-function chips(){const have=new Set(perso.map(c=>low(c.t))),out=[];for(const t of[...games.flatMap(g=>(g.perso||[]).map(c=>c.t)),...IDEAS])if(t&&!have.has(low(t))){have.add(low(t));out.push(t)}
+function chips(){const have=new Set(perso.map(c=>low(c.t))),out=[];for(const t of[...games.flatMap(g=>(g.perso||[]).map(c=>c.t))])if(t&&!have.has(low(t))){have.add(low(t));out.push(t)}
  $('chips').innerHTML=out.slice(0,12).map(t=>`<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('')}
 const newK=()=>'p-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function drawPerso(){$('secs').querySelectorAll('.own').forEach(e=>e.remove());
@@ -383,7 +373,7 @@ function wear(k){if(k[0]==='@'){wearN();return}const e=eff(k),J=k==='jeu',b=J?$(
 function wearAll(){for(const k of['jeu','globale',...[...$('secs').children].map(x=>x.dataset.s)])wear(k);growAll()}
 const keys=()=>[...$('secs').children].map(x=>x.dataset.s);
 function arrange(){const box=$('secs'),el=Object.fromEntries([...box.children].map(x=>[x.dataset.s,x]));
- const def=[...Object.keys(NAMES).filter(k=>el[k]&&k!=='avis'),...perso.map(c=>c.k),'avis'],o=[...new Set(ord)].filter(k=>el[k]);
+ const def=perso.map(c=>c.k),o=[...new Set(ord)].filter(k=>el[k]);
  for(const k of def)if(!o.includes(k)){const i=def.indexOf(k),prev=def.slice(0,i).reverse().find(x=>o.includes(x));o.splice(prev?o.indexOf(prev)+1:0,0,k)}
  o.forEach((k,i)=>{if(box.children[i]!==el[k])box.insertBefore(el[k],box.children[i]||null);el[k].hidden=hid.includes(k)});
  const h=o.filter(k=>hid.includes(k));$('hidden').hidden=!h.length;$('hids').innerHTML=h.map(k=>`<button type="button" data-show="${esc(k)}">Afficher ${esc(nameOf(k))}</button>`).join('');wearAll()}
@@ -395,10 +385,7 @@ const score=g=>+g.notes?.globale||avg(g.notes);
 function drawStars(k,anim){
  for(const r of document.querySelectorAll(k?`[data-k="${k}"]`:'.rate')){const v=notes[r.dataset.k]||0;$('o-'+r.dataset.k).textContent=v?v+'/10':'Pas noté';
   [...r.children].forEach((b,i)=>{b.classList.toggle('on',i<v);b.setAttribute('aria-pressed',i+1===v);if(anim&&i<v)replay(b.firstElementChild,'pop',i*25)})}
- drawCount();
- const m=avg(notes);$('moy').textContent=m?'Moyenne de tes critères : '+nf(m)+'/10'+(notes.globale?'':'. Elle sert de note tant que la note globale est vide.'):'Note un ou plusieurs des '+KEYS.length+' critères : la moyenne se calcule toute seule.';
 }
-function drawCount(){Object.entries(CR).forEach(([g,c],i)=>document.querySelector(`[data-g="${i}"]`).textContent=(cn['g-'+sl(g)]||c.some(t=>cn[sl(t)])?'Notes · ':'')+c.filter(t=>notes[sl(t)]).length+' sur '+c.length)}
 function replay(el,c,d=0){el.classList.remove(c);el.getBoundingClientRect();el.style.animationDelay=d+'ms';el.classList.add(c)}
 function burst(el){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const b=el.getBoundingClientRect(),host=[...document.querySelectorAll('dialog[open]')].pop()||document.body;
  for(let i=0;i<16;i++){const x=document.createElement('i');x.className='bit';x.style.cssText=`left:${b.left+b.width/2-6}px;top:${b.top+b.height/2-6}px;background:${['#ff3b46','#ffc400','#ff8f94','#ffd426'][i%4]}`;host.append(x);
@@ -408,33 +395,30 @@ function drawImg(){const u=url||(imgId?'_blob/'+encodeURIComponent(imgId):'');$(
 function setFile(b){if(url)URL.revokeObjectURL(url);file=b;url=b?URL.createObjectURL(b):''}
 async function shrink(f){const u=URL.createObjectURL(f);try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,960/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));
  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);return await new Promise((y,n)=>c.toBlob(b=>b?y(b):n(Error('image')),'image/jpeg',.85))}finally{URL.revokeObjectURL(u)}}
-const folders=()=>[...new Set(games.map(g=>g.dossier).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
 function draw(){
  if(!ready)return;
- const F=folders(),fv=$('fd').value;$('fd').innerHTML='<option value="">Tous les dossiers</option>'+opt(F);$('fd').value=F.includes(fv)?fv:'';$('fd').hidden=!F.length;const fo=$('fd').value;
- const q=low($('q').value),s=$('fs').value,o=$('so').value;
- const l=games.filter(g=>(!tab||g.fav)&&(!fo||g.dossier===fo)&&(!s||g.statut===s)&&low([g.nom,g.dossier,g.stuff,g.maj,...(g.perso||[]).flatMap(c=>[c.t,c.x]),...Object.values(g.cn||{}),g.avis,g.aime,g.moins,g.genre].join(' ')).includes(q));
- l.sort((a,b)=>(o==='nom'?String(a.nom).localeCompare(b.nom,'fr'):o==='note'?score(b)-score(a):String(b.date||'').localeCompare(a.date||''))||(b.cree||0)-(a.cree||0));
+ const q=low($('q').value),o=$('so').value;
+ const l=games.filter(g=>(!tab||g.fav)&&low([g.nom,g.stuff,g.maj,...(g.perso||[]).flatMap(c=>[c.t,c.x]),...Object.values(g.cn||{}),g.avis,g.aime,g.moins].join(' ')).includes(q));
+ l.sort((a,b)=>(o==='nom'?String(a.nom).localeCompare(b.nom,'fr'):o==='note'?score(b)-score(a):0)||(b.cree||0)-(a.cree||0));
  $('tools').hidden=!games.length;$('list').hidden=!l.length;
  $('sum').textContent=view?sumN():games.length?games.length+(games.length>1?' jeux':' jeu'):'Mon carnet de jeux';
  $('t0').setAttribute('aria-pressed',!tab);$('t1').setAttribute('aria-pressed',!!tab);
  $('more').hidden=l.length<=max;let fresh=0;
  $('list').innerHTML=l.slice(0,max).map(g=>{const n=score(g),isNew=!seen.has(g.id);seen.add(g.id);const c=g.avis||g.stuff||g.maj||g.aime||g.moins||g.perso?.find(c=>c.x)?.x;
- return `<li ${isNew?`class="in" style="--i:${Math.min(fresh++,8)}"`:''}><button class="card" data-id="${esc(g.id)}"><span class="pic" style="background:${CO[[...String(g.nom)].reduce((a,c)=>a+c.codePointAt(0),0)%6]}">${esc([...String(g.nom)][0]?.toUpperCase())}${g.img?`<img src="_blob/${esc(encodeURIComponent(g.img))}" alt="" loading="lazy">`:''}</span>${n?`<span class="sc">${nf(n)}/10</span>`:''}<span class="txt"><b>${esc(g.nom)}</b><span class="st" aria-hidden="true">${[1,2,3,4,5,6,7,8,9,10].map(i=>star(i<=Math.round(n))).join('')}</span><small>${esc([g.statut,fdate(g.date)].filter(Boolean).join(' · '))}</small>${c?`<p>${esc(c)}</p>`:''}</span></button><button class="fav" data-f="${esc(g.id)}" aria-pressed="${!!g.fav}" aria-label="${g.fav?'Retirer des favoris':'Mettre en favori'} : ${esc(g.nom)}">${heart}</button></li>`}).join('');
+ return `<li ${isNew?`class="in" style="--i:${Math.min(fresh++,8)}"`:''}><button class="card" data-id="${esc(g.id)}"><span class="pic" style="background:${CO[[...String(g.nom)].reduce((a,c)=>a+c.codePointAt(0),0)%6]}">${esc([...String(g.nom)][0]?.toUpperCase())}${g.img?`<img src="_blob/${esc(encodeURIComponent(g.img))}" alt="" loading="lazy">`:''}</span>${n?`<span class="sc">${nf(n)}/10</span>`:''}<span class="txt"><b>${esc(g.nom)}</b><span class="st" aria-hidden="true">${[1,2,3,4,5,6,7,8,9,10].map(i=>star(i<=Math.round(n))).join('')}</span>${c?`<p>${esc(c)}</p>`:''}</span></button><button class="fav" data-f="${esc(g.id)}" aria-pressed="${!!g.fav}" aria-label="${g.fav?'Retirer des favoris':'Mettre en favori'} : ${esc(g.nom)}">${heart}</button></li>`}).join('');
  drawN();
  for(const c of $('list').querySelectorAll('.card')){const g=games.find(g=>g.id===c.dataset.id),e=fix('jeu');if(e.title||e.fx)put(c.querySelector('.txt b'),e.title,true,e.fx);if(e.bg&&!g.img)put(c.querySelector('.pic'),e.bg);if(e.f)c.style.fontFamily=famS(e.f)}
- if(!games.length)msg('Ton carnet est vide','Ajoute le premier jeu auquel tu as joué, avec ta note et ton avis.');
+ if(!games.length)msg('Ton carnet est vide','Ajoute le premier jeu auquel tu as joué, avec ta note et tes catégories.');
  else if(!l.length&&tab&&!games.some(g=>g.fav))msg('Pas encore de favori','Touche le cœur sur un jeu que tu aimes pour le retrouver ici.');
- else if(!l.length)msg('Aucun jeu trouvé','Essaie un autre mot ou un autre statut.');else msg();
+ else if(!l.length)msg('Aucun jeu trouvé','Essaie un autre mot.');else msg();
 }
 function open(g,d){
  cur=g||null;const v=d||g||{};
- dirty=!!d;$('quit').hidden=true;cn={...v.cn};perso=(v.perso||[]).map(c=>({k:/^p-\w+$/.test(c.k)?c.k:newK(),t:String(c.t||''),x:String(c.x||'')}));sty=cleanAll(v.sty);ord=(v.ord?.length?v.ord:look.ord).map(String);hid=(v.hid||[]).map(String);$('dossier').value=v.dossier||'';$('dl').innerHTML=folders().map(x=>`<option value="${esc(x)}">`).join('');$('nc').value='';document.querySelectorAll('[data-c]').forEach(i=>i.value=cn[i.dataset.c]||'');$('del').hidden=!g;$('err').hidden=true;
- $('nom').value=v.nom||'';for(const i of['avis','stuff','maj','aime','moins'])$(i).value=v[i]||'';$('genre').value=v.genre||'Autre';$('statut').value=v.statut||ST[0];
- $('date').value=v.date??(g?'':today());touched=!!(g||d?.touched);notes={...v.notes};favf=!!v.fav;setFile(null);$('img').value='';imgId=v.img||'';link();drawImg();drawFav();drawStars();$('secs').querySelectorAll('details').forEach(d=>d.open=!!eff(d.parentNode.dataset.s).open);
- if(!$('dlg').open)$('dlg').showModal();drawPerso();drawGlk();$('dlg').scrollTop=0;
+ dirty=!!d;$('quit').hidden=true;perso=(v.perso||[]).map(c=>({k:/^p-\w+$/.test(c.k)?c.k:newK(),t:String(c.t||''),x:String(c.x||'')}));for(const[k,t]of Object.entries(OLD)){const o=String((FX.some(f=>f[0]===k)?v[k]:v.cn?.[k])||'');if(o.trim())perso.push({k:'p-old'+k.replace(/\W/g,''),t,x:o})}sty=cleanAll(v.sty);ord=(v.ord?.length?v.ord:look.ord).map(String);hid=(v.hid||[]).map(String);$('nc').value='';$('del').hidden=!g;$('err').hidden=true;
+ $('nom').value=v.nom||''; {const m=Math.round(score({notes:v.notes}));notes=m?{globale:m}:{}}favf=!!v.fav;setFile(null);$('img').value='';imgId=v.img||'';link();drawImg();drawFav();drawStars();
+ if(!$('dlg').open)$('dlg').showModal();drawPerso();$('dlg').scrollTop=0;
 }
-const fields=()=>({nom:$('nom').value.trim(),avis:$('avis').value.trim(),aime:$('aime').value.trim(),moins:$('moins').value.trim(),genre:$('genre').value,statut:$('statut').value,date:touched?$('date').value:today(),stuff:$('stuff').value.trim(),maj:$('maj').value.trim(),perso:perso.map(c=>({k:c.k,t:c.t.trim()||'Sans titre',x:c.x})),sty:JSON.parse(JSON.stringify(sty)),ord:[...ord],hid:[...hid],dossier:$('dossier').value.trim(),notes:{...notes},cn:{...cn},fav:favf,img:imgId});
+const fields=()=>{const a=cur&&!cur.anc&&KEYS.some(k=>cur.notes?.[k])?{anc:{notes:{...cur.notes}}}:{};return{...a,nom:$('nom').value.trim(),avis:'',aime:'',moins:'',stuff:'',maj:'',cn:{},perso:perso.map(c=>({k:c.k,t:c.t.trim()||'Sans titre',x:c.x})),sty:JSON.parse(JSON.stringify(sty)),ord:[...ord],hid:[...hid],notes:{...notes},fav:favf,img:imgId}};
 const fail=t=>{$('err').textContent=t;$('err').hidden=false};
 let undoF=null;
 function toast(t,u){([...document.querySelectorAll('dialog[open]')].pop()||document.body).append($('toast'));undoF=typeof u==='function'?u:null;$('toast').children[0].textContent=t;$('undo').hidden=!u;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,u?8000:3000)}
@@ -527,12 +511,10 @@ $('addc').onclick=()=>addCat($('nc').value);
 $('nc').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();addCat($('nc').value)}};
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b)addCat(b.dataset.t)};
 $('secs').onclick=e=>{const b=e.target.closest('.rmv');if(!b)return;const i=+b.parentNode.dataset.i;if(perso[i].x.trim()&&!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Effacer aussi le texte ?';return}perso.splice(i,1);dirty=true;drawPerso();snap()};
-$('secs').addEventListener('toggle',growAll,true);
-$('date').oninput=()=>touched=true;
 $('cancel').onclick=()=>$('f').requestSubmit();$('quit').onclick=()=>{$('dlg').close();clearDraft();after=null};
 $('dlg').addEventListener('cancel',e=>{e.preventDefault();$('f').requestSubmit()});
-$('f').addEventListener('input',e=>{if(e.target.id==='nc')return;dirty=true;if(e.target.tagName==='TEXTAREA')grow(e.target);const o=e.target.closest('.own');if(o)perso[+o.dataset.i][e.target.tagName==='INPUT'?'t':'x']=e.target.value;const k=e.target.dataset.c;if(k){if(e.target.value.trim())cn[k]=e.target.value;else delete cn[k];drawCount()}});
-for(const i of['q','fd','fs','so'])$(i).addEventListener('input',draw);
+$('f').addEventListener('input',e=>{if(e.target.id==='nc')return;dirty=true;if(e.target.tagName==='TEXTAREA')grow(e.target);const o=e.target.closest('.own');if(o)perso[+o.dataset.i][e.target.tagName==='INPUT'?'t':'x']=e.target.value;});
+for(const i of['q','so'])$(i).addEventListener('input',draw);
 $('f').onsubmit=async e=>{
  e.preventDefault();if(busy)return;const v=fields();
  if($('nc').value.trim()&&!perso.some(c=>low(c.t)===low($('nc').value.trim()))){perso.push({k:newK(),t:$('nc').value.trim(),x:''});v.perso=perso.map(c=>({...c}));dirty=true}
@@ -649,8 +631,6 @@ $('iup').onclick=()=>shift('i',I,inCat(C),-1);$('idn').onclick=()=>shift('i',I,i
 $('idel').onclick=async()=>{const i=I;$('idel').disabled=true;try{await drop('i',i);items=items.filter(x=>x!==i);I=null;$('item').close();drawN();let back=false;toast('Fiche supprimée',()=>{back=true;items.push(i);keep('i',i);drawN()});setTimeout(()=>{if(!back){trash(i.img);i.pj.forEach(p=>trash(p.id))}},9000)}catch(x){$('ierr').textContent="La fiche n'a pas pu être supprimée. Réessaie."}$('idel').disabled=false};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nsb]');if(!b)return;sk=b.dataset.nsb;if(sk==='@cat'&&E!==C)return;part='bg';srm=false;$('smsg').textContent='';drawS();$('sty').showModal();$('sty').scrollTop=0});
 /* lien depuis un jeu */
-function drawGlk(){const L=cur?cats.filter(c=>c.jeu===cur.id).sort(byPos):[];$('glk').innerHTML=L.map(c=>`<button type="button" data-gc="${esc(c.id)}">${esc(c.nom)} (${inCat(c).length})</button>`).join('')+'<button type="button" data-gc="">Créer une catégorie pour ce jeu</button>'}
-$('glk').onclick=e=>{const b=e.target.closest('[data-gc]');if(!b||!nready)return;const c=b.dataset.gc;after=id=>{go(1);c?openCat(cats.find(x=>x.id===c),tileOf(c)):editCat(null,id)};$('f').requestSubmit()};
 /* sauvegarde complete */
 const LOC=window.claude?.local,okId=x=>typeof x==='string'&&/^[\w.-]{1,150}$/.test(x);let bak=null;
 $('imp').hidden=!LOC;
@@ -676,9 +656,9 @@ async function restoreAll(txt){const say=t=>$('bkp').textContent=t;$('imb').disa
 }catch(e){say(e.name==='Error'?e.message:"L'import n'a pas pu finir. Réessaie.")}$('imb').disabled=$('imf').disabled=false}
 $('imf').onchange=async()=>{const f=$('imf').files[0];$('imf').value='';if(f)restoreAll(await f.text())};$('imb').onclick=()=>restoreAll($('imx').value);
 const hot=window.claude?.hot;let pend=null;
-const snap=()=>{if($('dlg').open&&dirty)try{localStorage.setItem(DK,JSON.stringify({...fields(),id:cur?.id||null,touched}))}catch(e){}hot?.snapshot?.(()=>({n:{v:view,c:C?.id,i:I?.id},tab,q:$('q').value,fs:$('fs').value,so:$('so').value,form:$('dlg').open?{...fields(),id:cur?.id||null,touched}:pend}))};
+const snap=()=>{if($('dlg').open&&dirty)try{localStorage.setItem(DK,JSON.stringify({...fields(),id:cur?.id||null}))}catch(e){}hot?.snapshot?.(()=>({n:{v:view,c:C?.id,i:I?.id},tab,q:$('q').value,so:$('so').value,form:$('dlg').open?{...fields(),id:cur?.id||null}:pend}))};
 document.addEventListener('input',snap);snap();
-const restore=d=>{if(!d)return;tab=d.tab||0;for(const i of['q','fs','so'])if(d[i]!=null)$(i).value=d[i];pend=d.form||null;wasOpen=d.n||null;if(d.n?.v)go(1);resume();resumeN();draw()};
+const restore=d=>{if(!d)return;tab=d.tab||0;for(const i of['q','so'])if(d[i]!=null)$(i).value=d[i];pend=d.form||null;wasOpen=d.n||null;if(d.n?.v)go(1);resume();resumeN();draw()};
 function resumeN(){if(!nready||!wasOpen)return;const w=wasOpen;wasOpen=null;const c=cats.find(c=>c.id===w.c);if(c){openCat(c);const i=items.find(i=>i.id===w.i);if(i)openItem(i)}}
 let once=true;
 function resume(){if(!ready)return;if(!pend&&once&&!$('dlg').open)try{pend=JSON.parse(localStorage.getItem(DK));if(pend)setTimeout(()=>toast('Ton brouillon est récupéré'),400)}catch(e){}once=false;if(!pend)return;const p=pend;pend=null;const g=p.id&&games.find(x=>x.id===p.id);if(!p.id||g)open(g,p)}
