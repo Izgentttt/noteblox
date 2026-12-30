@@ -24,7 +24,7 @@ async function file(req, id) {
 }
 async function fresh(req) {
   const c = await caches.open(V);
-  try { const r = await fetch(req); if (r.ok) c.put(req, r.clone()); return r; }
+  try { const r = await fetch(req.url, { cache: 'no-cache' }); if (r.ok) c.put(req, r.clone()); return r; }
   catch (e) { return (await c.match(req, { ignoreSearch: true })) || (req.mode === 'navigate' && await c.match('./')) || Response.error(); }
 }
 async function kept(req) {
